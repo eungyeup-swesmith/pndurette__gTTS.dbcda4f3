@@ -12,7 +12,7 @@ def tone_marks(text):
     """
     return PreProcessorRegex(
         search_args=symbols.TONE_MARKS,
-        search_func=lambda x: u"(?<={})".format(x),
+        search_func=lambda x: u"(?={})".format(x),
         repl=" ",
     ).run(text)
 
