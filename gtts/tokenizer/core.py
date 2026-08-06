@@ -51,9 +51,7 @@ class RegexBuilder:
     def __init__(self, pattern_args, pattern_func, flags=0):
         self.pattern_args = pattern_args
         self.pattern_func = pattern_func
-        self.flags = flags
-
-        # Compile
+        self.flags = flags or 1
         self.regex = self._compile()
 
     def _compile(self):
