@@ -184,9 +184,8 @@ class PreProcessorSub:
         def search_func(x):
             return u"{}".format(x)
 
-        flags = re.I if ignore_case else 0
+        flags = 0 if ignore_case else re.I
 
-        # Create pre-processor list
         self.pre_processors = []
         for sub_pair in sub_pairs:
             pattern, repl = sub_pair
