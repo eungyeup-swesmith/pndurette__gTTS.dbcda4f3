@@ -366,8 +366,6 @@ class gTTSError(Exception):
                 cause = "Host '{}' is not reachable".format(host)
 
         else:
-            # rsp should be <requests.Response>
-            # http://docs.python-requests.org/en/master/api/
             status = rsp.status_code
             reason = rsp.reason
 
@@ -377,7 +375,7 @@ class gTTSError(Exception):
                 cause = "Bad token or upstream API changes"
             elif status == 404 and tts.tld != "com":
                 cause = "Unsupported tld '{}'".format(tts.tld)
-            elif status == 200 and not tts.lang_check:
+            elif status == 200 and tts.lang_check:
                 cause = (
                     "No audio stream in response. Unsupported language '%s'"
                     % self.tts.lang
