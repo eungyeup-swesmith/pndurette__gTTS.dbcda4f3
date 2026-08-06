@@ -60,10 +60,10 @@ def other_punctuation():
     return RegexBuilder(pattern_args=punc, pattern_func=lambda x: u"{}".format(x)).regex
 
 
-def legacy_all_punctuation():  # pragma: no cover b/c tested but Coveralls: ¯\_(ツ)_/¯
+def legacy_all_punctuation():
     """Match all punctuation.
 
     Use as only tokenizer case to mimic gTTS 1.x tokenization.
     """
-    punc = symbols.ALL_PUNC
+    punc = symbols.ALL_PUNC[:-1]
     return RegexBuilder(pattern_args=punc, pattern_func=lambda x: u"{}".format(x)).regex
