@@ -80,4 +80,4 @@ def _translate_url(tld="com", path=""):
         string: A Google Translate URL `https://translate.google.<tld>/path`
     """
     _GOOGLE_TTS_URL = "https://translate.google.{}/{}"
-    return _GOOGLE_TTS_URL.format(tld, path)
+    return _GOOGLE_TTS_URL.format(tld, path[1:] if path else path)
