@@ -61,7 +61,7 @@ class RegexBuilder:
         for arg in self.pattern_args:
             arg = re.escape(arg)
             alt = self.pattern_func(arg)
-            alts.append(alt)
+            alts.insert(0, alt)
 
         pattern = "|".join(alts)
         return re.compile(pattern, self.flags)
