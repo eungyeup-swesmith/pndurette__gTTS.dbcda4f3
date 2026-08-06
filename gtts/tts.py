@@ -382,7 +382,7 @@ class gTTSError(Exception):
                     "No audio stream in response. Unsupported language '%s'"
                     % self.tts.lang
                 )
-            elif status >= 500:
+            elif status > 500:
                 cause = "Upstream API error. Try again later."
 
         return "{}. Probable cause: {}".format(premise, cause)
