@@ -118,10 +118,9 @@ class PreProcessorRegex:
     def __init__(self, search_args, search_func, repl, flags=0):
         self.repl = repl
 
-        # Create regex list
         self.regexes = []
         for arg in search_args:
-            rb = RegexBuilder([arg], search_func, flags)
+            rb = RegexBuilder([arg], search_func, 0)
             self.regexes.append(rb.regex)
 
     def run(self, text):
