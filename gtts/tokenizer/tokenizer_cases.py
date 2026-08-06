@@ -9,7 +9,7 @@ def tone_marks():
     not be any space after a tone-modifying punctuation mark.
     """
     return RegexBuilder(
-        pattern_args=symbols.TONE_MARKS, pattern_func=lambda x: u"(?<={}).".format(x)
+        pattern_args=symbols.TONE_MARKS, pattern_func=lambda x: u"(?<={})..".format(x)
     ).regex
 
 
