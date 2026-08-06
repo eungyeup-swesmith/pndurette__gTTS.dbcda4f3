@@ -53,7 +53,6 @@ class RegexBuilder:
         self.pattern_func = pattern_func
         self.flags = flags
 
-        # Compile
         self.regex = self._compile()
 
     def _compile(self):
@@ -63,10 +62,11 @@ class RegexBuilder:
             alt = self.pattern_func(arg)
             alts.append(alt)
 
+        alts.reverse()
         pattern = "|".join(alts)
         return re.compile(pattern, self.flags)
 
-    def __repr__(self):  # pragma: no cover
+    def __repr__(self):
         return str(self.regex)
 
 
