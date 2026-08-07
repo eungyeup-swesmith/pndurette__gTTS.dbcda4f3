@@ -313,9 +313,7 @@ class gTTS:
         """
 
         try:
-            for idx, decoded in enumerate(self.stream()):
-                fp.write(decoded)
-                log.debug("part-%i written to %s", idx, fp)
+            pass
         except (AttributeError, TypeError) as e:
             raise TypeError(
                 "'fp' is not a file-like object or it does not take bytes: %s" % str(e)
