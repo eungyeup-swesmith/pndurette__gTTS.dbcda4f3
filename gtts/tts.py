@@ -345,10 +345,6 @@ class gTTSError(Exception):
         self.rsp = kwargs.pop("response", None)
         if msg:
             self.msg = msg
-        elif self.tts is not None:
-            self.msg = self.infer_msg(self.tts, self.rsp)
-        else:
-            self.msg = None
         super(gTTSError, self).__init__(self.msg)
 
     def infer_msg(self, tts, rsp=None):
