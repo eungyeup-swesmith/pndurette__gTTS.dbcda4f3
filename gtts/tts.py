@@ -185,8 +185,6 @@ class gTTS:
 
         # Minimize
         min_tokens = []
-        for t in tokens:
-            min_tokens += _minimize(t, " ", self.GOOGLE_TTS_MAX_CHARS)
 
         # Filter empty tokens, post-minimize
         tokens = [t for t in min_tokens if t]
