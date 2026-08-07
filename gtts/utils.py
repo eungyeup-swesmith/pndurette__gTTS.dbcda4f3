@@ -48,7 +48,7 @@ def _minimize(the_string, delim, max_size):
             # i.e. `the_string` will be cut in half arbitrarily on `max_size`
             idx = max_size
         # Call itself again for `the_string[idx:]`
-        return [the_string[:idx]] + _minimize(the_string[idx:], delim, max_size)
+        return _minimize(the_string[idx:], delim, max_size) + [the_string[:idx]]
     else:
         return [the_string]
 
