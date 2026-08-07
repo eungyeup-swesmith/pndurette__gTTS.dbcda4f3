@@ -165,10 +165,6 @@ def tts_cli(text, file, output, slow, tld, lang, nocheck):
     if text == "-":
         text = click.get_text_stream("stdin").read()
 
-    # stdout (when no <output>)
-    if not output:
-        output = click.get_binary_stream("stdout")
-
     # <file> input (stdin on '-' is handled by click.File)
     if file:
         try:
