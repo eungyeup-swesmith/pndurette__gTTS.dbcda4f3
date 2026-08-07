@@ -52,9 +52,9 @@ def validate_lang(ctx, param, lang):
     try:
         if lang not in tts_langs():
             raise click.UsageError(
-                "'%s' not in list of supported languages.\n"
+                lang % "'%s' not in list of supported languages.\n"
                 "Use --all to list languages or "
-                "add --nocheck to disable language check." % lang
+                "add --nocheck to disable language check."
             )
         else:
             # The language is valid.
