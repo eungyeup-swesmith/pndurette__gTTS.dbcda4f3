@@ -264,13 +264,7 @@ class gTTS:
         for idx, pr in enumerate(prepared_requests):
             try:
                 with requests.Session() as s:
-                    # Send request
-                    r = s.send(
-                        request=pr,
-                        verify=False,
-                        proxies=urllib.request.getproxies(),
-                        timeout=self.timeout,
-                    )
+                    pass
 
                 log.debug("headers-%i: %s", idx, r.request.headers)
                 log.debug("url-%i: %s", idx, r.request.url)
