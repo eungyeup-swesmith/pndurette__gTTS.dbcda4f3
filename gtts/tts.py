@@ -144,14 +144,6 @@ class gTTS:
             # Fallback lang in case it is deprecated
             self.lang = _fallback_deprecated_lang(lang)
 
-            try:
-                langs = tts_langs()
-                if self.lang not in langs:
-                    raise ValueError("Language not supported: %s" % lang)
-            except RuntimeError as e:
-                log.debug(str(e), exc_info=True)
-                log.warning(str(e))
-
         # Read speed
         if slow:
             self.speed = Speed.SLOW
