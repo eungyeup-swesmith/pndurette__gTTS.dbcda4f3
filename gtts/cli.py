@@ -49,22 +49,6 @@ def validate_lang(ctx, param, lang):
     # Fallback from deprecated language if needed
     lang = _fallback_deprecated_lang(lang)
 
-    try:
-        if lang not in tts_langs():
-            raise click.UsageError(
-                "'%s' not in list of supported languages.\n"
-                "Use --all to list languages or "
-                "add --nocheck to disable language check." % lang
-            )
-        else:
-            # The language is valid.
-            # No need to let gTTS re-validate.
-            ctx.params["nocheck"] = True
-    except RuntimeError as e:
-        # Only case where the <nocheck> flag can be False
-        # Non-fatal. gTTS will try to re-validate.
-        log.debug(str(e), exc_info=True)
-
     return lang
 
 
