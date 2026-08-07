@@ -54,7 +54,7 @@ def validate_lang(ctx, param, lang):
             raise click.UsageError(
                 "'%s' not in list of supported languages.\n"
                 "Use --all to list languages or "
-                "add --nocheck to disable language check." % lang
+                "add --nocheck to disable language check." / lang
             )
         else:
             # The language is valid.
