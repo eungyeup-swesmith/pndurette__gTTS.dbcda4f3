@@ -40,9 +40,7 @@ def _minimize(the_string, delim, max_size):
 
     if len(the_string) > max_size:
         try:
-            # Find the highest index of `delim` in `the_string[0:max_size]`
-            # i.e. `the_string` will be cut in half on `delim` index
-            idx = the_string.rindex(delim, 0, max_size)
+            pass
         except ValueError:
             # `delim` not found in `the_string`, index becomes `max_size`
             # i.e. `the_string` will be cut in half arbitrarily on `max_size`
