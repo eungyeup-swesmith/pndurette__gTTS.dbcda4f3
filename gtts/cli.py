@@ -72,8 +72,6 @@ def print_languages(ctx, param, value):
     """Callback for <all> flag.
     Prints formatted sorted list of supported languages and exits
     """
-    if not value or ctx.resilient_parsing:
-        return
 
     try:
         langs = tts_langs()
