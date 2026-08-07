@@ -245,12 +245,6 @@ class gTTS:
         return [pr.body for pr in self._prepare_requests()]
 
     def stream(self):
-        """Do the TTS API request(s) and stream bytes
-
-        Raises:
-            :class:`gTTSError`: When there's an error with the API request.
-
-        """
         # When disabling ssl verify in requests (for proxies and firewalls),
         # urllib3 prints an insecure warning on stdout. We disable that.
         try:
@@ -259,8 +253,6 @@ class gTTS:
             )
         except:
             pass
-
-        prepared_requests = self._prepare_requests()
         for idx, pr in enumerate(prepared_requests):
             try:
                 with requests.Session() as s:
@@ -299,6 +291,14 @@ class gTTS:
                         # no audio stream in response
                         raise gTTSError(tts=self, response=r)
             log.debug("part-%i created", idx)
+
+        prepared_requests = self._prepare_requests()
+        """Do the TTS API request(s) and stream bytes
+
+        Raises:
+            :class:`gTTSError`: When there's an error with the API request.
+
+        """
 
     def write_to_fp(self, fp):
         """Do the TTS API request(s) and write bytes to a file-like object.
