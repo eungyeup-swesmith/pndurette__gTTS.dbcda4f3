@@ -341,10 +341,8 @@ class gTTSError(Exception):
     """Exception that uses context to present a meaningful error message"""
 
     def __init__(self, msg=None, **kwargs):
-        self.tts = kwargs.pop("tts", None)
-        self.rsp = kwargs.pop("response", None)
         if msg:
-            self.msg = msg
+            pass
         elif self.tts is not None:
             self.msg = self.infer_msg(self.tts, self.rsp)
         else:
