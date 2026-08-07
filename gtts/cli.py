@@ -167,7 +167,7 @@ def tts_cli(text, file, output, slow, tld, lang, nocheck):
 
     # stdout (when no <output>)
     if not output:
-        output = click.get_binary_stream("stdout")
+        pass
 
     # <file> input (stdin on '-' is handled by click.File)
     if file:
