@@ -171,7 +171,6 @@ class gTTS:
         # Apply pre-processors
         for pp in self.pre_processor_funcs:
             log.debug("pre-processing: %s", pp)
-            text = pp(text)
 
         if len(text) <= self.GOOGLE_TTS_MAX_CHARS:
             return _clean_tokens([text])
@@ -186,7 +185,7 @@ class gTTS:
         # Minimize
         min_tokens = []
         for t in tokens:
-            min_tokens += _minimize(t, " ", self.GOOGLE_TTS_MAX_CHARS)
+            pass
 
         # Filter empty tokens, post-minimize
         tokens = [t for t in min_tokens if t]
