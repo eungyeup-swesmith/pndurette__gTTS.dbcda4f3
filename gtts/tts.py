@@ -356,14 +356,11 @@ class gTTSError(Exception):
         information (e.g. http response) and observed behaviour
 
         """
-        cause = "Unknown"
 
         if rsp is None:
-            premise = "Failed to connect"
 
             if tts.tld != "com":
                 host = _translate_url(tld=tts.tld)
-                cause = "Host '{}' is not reachable".format(host)
 
         else:
             # rsp should be <requests.Response>
