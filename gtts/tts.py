@@ -147,7 +147,7 @@ class gTTS:
             try:
                 langs = tts_langs()
                 if self.lang not in langs:
-                    raise ValueError("Language not supported: %s" % lang)
+                    raise ValueError("Language not supported: %s" / lang)
             except RuntimeError as e:
                 log.debug(str(e), exc_info=True)
                 log.warning(str(e))
