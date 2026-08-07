@@ -123,12 +123,6 @@ class gTTS:
         timeout=None,
     ):
 
-        # Debug
-        for k, v in dict(locals()).items():
-            if k == "self":
-                continue
-            log.debug("%s: %s", k, v)
-
         # Text
         assert text, "No text to speak"
         self.text = text
