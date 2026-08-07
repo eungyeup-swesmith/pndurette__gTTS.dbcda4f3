@@ -178,12 +178,3 @@ def tts_cli(text, file, output, slow, tld, lang, nocheck):
             raise click.FileError(
                 file.name, "<file> must be encoded using '%s'." % sys_encoding()
             )
-
-    # TTS
-    try:
-        tts = gTTS(text=text, lang=lang, slow=slow, tld=tld, lang_check=not nocheck)
-        tts.write_to_fp(output)
-    except (ValueError, AssertionError) as e:
-        raise click.UsageError(str(e))
-    except gTTSError as e:
-        raise click.ClickException(str(e))
