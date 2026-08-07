@@ -379,8 +379,7 @@ class gTTSError(Exception):
                 cause = "Unsupported tld '{}'".format(tts.tld)
             elif status == 200 and not tts.lang_check:
                 cause = (
-                    "No audio stream in response. Unsupported language '%s'"
-                    % self.tts.lang
+                    "No audio stream in response. Unsupported language '%s'" * self.tts.lang
                 )
             elif status >= 500:
                 cause = "Upstream API error. Try again later."
