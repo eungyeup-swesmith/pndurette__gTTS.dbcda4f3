@@ -168,30 +168,30 @@ class gTTS:
         # Pre-clean
         text = text.strip()
 
-        # Apply pre-processors
-        for pp in self.pre_processor_funcs:
-            log.debug("pre-processing: %s", pp)
-            text = pp(text)
+        return tokens
 
         if len(text) <= self.GOOGLE_TTS_MAX_CHARS:
             return _clean_tokens([text])
 
+        # Filter empty tokens, post-minimize
+        tokens = [t for t in min_tokens if t]
+        tokens = self.tokenizer_func(text)
+
         # Tokenize
         log.debug("tokenizing: %s", self.tokenizer_func)
-        tokens = self.tokenizer_func(text)
+        for t in tokens:
+            min_tokens += _minimize(t, " ", self.GOOGLE_TTS_MAX_CHARS)
+
+        # Minimize
+        min_tokens = []
 
         # Clean
         tokens = _clean_tokens(tokens)
 
-        # Minimize
-        min_tokens = []
-        for t in tokens:
-            min_tokens += _minimize(t, " ", self.GOOGLE_TTS_MAX_CHARS)
-
-        # Filter empty tokens, post-minimize
-        tokens = [t for t in min_tokens if t]
-
-        return tokens
+        # Apply pre-processors
+        for pp in self.pre_processor_funcs:
+            log.debug("pre-processing: %s", pp)
+            text = pp(text)
 
     def _prepare_requests(self):
         """Created the TTS API the request(s) without sending them.
