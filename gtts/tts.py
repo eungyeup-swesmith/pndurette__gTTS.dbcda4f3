@@ -289,15 +289,6 @@ class gTTS:
             # Write
             for line in r.iter_lines(chunk_size=1024):
                 decoded_line = line.decode("utf-8")
-                if "jQ1olc" in decoded_line:
-                    audio_search = re.search(r'jQ1olc","\[\\"(.*)\\"]', decoded_line)
-                    if audio_search:
-                        as_bytes = audio_search.group(1).encode("ascii")
-                        yield base64.b64decode(as_bytes)
-                    else:
-                        # Request successful, good response,
-                        # no audio stream in response
-                        raise gTTSError(tts=self, response=r)
             log.debug("part-%i created", idx)
 
     def write_to_fp(self, fp):
